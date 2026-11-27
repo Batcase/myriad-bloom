@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "I I",
+    " T ",
+    "I I"
+  ],
+  "key": {
+    "I": {
+      "item": "myriadbloom:frost_ingot"
+    },
+    "T": {
+      "item": "myriadbloom:snow_tear"
+    }
+  },
+  "result": {
+    "id": "myriadbloom:frost_compass",
+    "count": 1
+  }
+}

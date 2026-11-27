@@ -72,7 +72,7 @@ public class CongealedLandMechanic implements EnvironmentMechanic {
             return;
         }
         if (!meetsEntryRequirement(player) && player.tickCount % 20 == 0) {
-            player.hurt(player.damageSources().freeze(),
+            player.hurt(FrostDamage.of(player.level(), FrostDamage.FROSTBITE, null),
                     (float) (double) com.myriadbloom.FrostConfig.CONGEALED_DAMAGE_PER_SECOND.get());
         }
     }

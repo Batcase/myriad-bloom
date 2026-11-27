@@ -1,5 +1,7 @@
 package com.myriadbloom.world.entity;
 
+import com.myriadbloom.world.FrostDamage;
+
 import com.myriadbloom.MyriadBloom;
 
 import java.util.List;
@@ -132,6 +134,11 @@ public class TimeKeeper extends Monster {
     @Override
     public void aiStep() {
         super.aiStep();
+        if (!this.level().isClientSide && this.tickCount % 100 == 0
+                && this.level() instanceof net.minecraft.server.level.ServerLevel __s) {
+            com.myriadbloom.world.BossSites.recordAt(__s,
+                    com.myriadbloom.api.MyriadBloomApi.id("time_keeper"), this.blockPosition());
+        }
         if (!this.level().isClientSide) {
             // 每 tick 把生命与护盾推给两条 BOSS 条
             this.bossEvent.setProgress(Math.max(0.0F, Math.min(1.0F,
@@ -312,10 +319,10 @@ public class TimeKeeper extends Monster {
                 // 类似斧头破盾
                 player.getCooldowns().addCooldown(player.getUseItem().getItem(), 100);
                 player.stopUsingItem();
-                player.hurt(this.damageSources().mobAttack(this), damage);
+                player.hurt(FrostDamage.of(this.level(), FrostDamage.TIME_KEEPER, this), damage);
                 continue;
             }
-            victim.hurt(this.damageSources().mobAttack(this), damage);
+            victim.hurt(FrostDamage.of(this.level(), FrostDamage.TIME_KEEPER, this), damage);
         }
     }
 
@@ -332,7 +339,7 @@ public class TimeKeeper extends Monster {
                 SoundSource.HOSTILE, 2.0F, 0.6F);
         for (LivingEntity victim : server.getEntitiesOfClass(LivingEntity.class, area,
                 entity -> entity != this && entity.isAlive())) {
-            victim.hurt(this.damageSources().mobAttack(this), 10.0F);
+            victim.hurt(FrostDamage.of(this.level(), FrostDamage.TIME_KEEPER, this), 10.0F);
             Vec3 push = victim.position().subtract(this.position()).normalize().scale(2.2D);
             victim.push(push.x, 0.4D, push.z);
             victim.hurtMarked = true;
@@ -371,7 +378,7 @@ public class TimeKeeper extends Monster {
             }
             server.playSound(null, player.blockPosition(), SoundEvents.BEACON_POWER_SELECT,
                     SoundSource.HOSTILE, 1.5F, 1.6F);
-            player.hurt(this.damageSources().magic(), 20.0F);
+            player.hurt(FrostDamage.of(this.level(), FrostDamage.TIME_KEEPER, this), 20.0F);
         }
     }
 
@@ -434,6 +441,10 @@ public class TimeKeeper extends Monster {
 
     @Override
     public void die(DamageSource source) {
+        if (this.level() instanceof net.minecraft.server.level.ServerLevel __site) {
+            com.myriadbloom.world.BossSites.clearAt(__site,
+                    com.myriadbloom.api.MyriadBloomApi.id("time_keeper"));
+        }
         this.bossEvent.removeAllPlayers();
         this.shieldEvent.removeAllPlayers();
         if (this.level() instanceof ServerLevel server) {

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "myriadbloom:ember_crystal"
+    },
+    {
+      "item": "myriadbloom:frost_ingot"
+    },
+    {
+      "item": "myriadbloom:frenzied_core"
+    }
+  ],
+  "result": {
+    "id": "myriadbloom:snow_tear",
+    "count": 1
+  }
+}

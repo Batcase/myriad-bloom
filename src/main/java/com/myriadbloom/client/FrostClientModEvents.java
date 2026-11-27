@@ -24,6 +24,8 @@ public final class FrostClientModEvents {
     @SubscribeEvent
     public static void registerGuiLayers(RegisterGuiLayersEvent event) {
         event.registerAbove(VanillaGuiLayers.FOOD_LEVEL, MyriadBloomApi.id("warmth"), new WarmthOverlay());
+        event.registerAbove(VanillaGuiLayers.HOTBAR, MyriadBloomApi.id("frost_compass"),
+                FrostCompassOverlay::render);
         event.registerAbove(VanillaGuiLayers.FOOD_LEVEL, MyriadBloomApi.id("thirst"), new ThirstOverlay());
         event.registerAbove(MyriadBloomApi.id("warmth"), MyriadBloomApi.id("heat"), new HeatOverlay());
         event.registerAbove(VanillaGuiLayers.HOTBAR, MyriadBloomApi.id("congealed_frost"), new CongealedOverlay());
@@ -64,5 +66,34 @@ public final class FrostClientModEvents {
     }
 
     private FrostClientModEvents() {
+    }
+
+    /** 罗盘指针：与原版指南针一样按角度切换 32 张模型。 */
+    @net.neoforged.bus.api.SubscribeEvent
+    public static void registerItemProperties(
+            net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
+        net.minecraft.client.renderer.item.ItemProperties.register(
+                com.myriadbloom.BossContent.FROST_COMPASS.get(),
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                        com.myriadbloom.MyriadBloom.MODID, "compass_angle"),
+                (stack, level, entity, seed) -> {
+                    if (!(entity instanceof net.minecraft.world.entity.player.Player player)) {
+                        return 0.0F;
+                    }
+                    var data = stack.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
+                    if (data == null) {
+                        return 0.0F;
+                    }
+                    var tag = data.copyTag();
+                    if (!tag.contains("myriadbloom_compass_pos")) {
+                        return 0.0F;
+                    }
+                    var site = net.minecraft.core.BlockPos.of(tag.getLong("myriadbloom_compass_pos"));
+                    double dx = site.getX() + 0.5D - player.getX();
+                    double dz = site.getZ() + 0.5D - player.getZ();
+                    double angle = Math.atan2(dz, dx);
+                    float value = (float) (angle / (Math.PI * 2.0D)) + 0.5F;
+                    return net.minecraft.util.Mth.positiveModulo(value, 1.0F);
+                });
     }
 }

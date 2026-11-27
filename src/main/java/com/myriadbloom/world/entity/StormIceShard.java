@@ -1,5 +1,7 @@
 package com.myriadbloom.world.entity;
 
+import com.myriadbloom.world.FrostDamage;
+
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -59,7 +61,7 @@ public class StormIceShard extends Entity implements net.minecraft.world.entity.
         AABB area = new AABB(centre, centre).inflate(RADIUS);
         for (LivingEntity entity : server.getEntitiesOfClass(LivingEntity.class, area,
                 candidate -> candidate.isAlive() && !(candidate instanceof StormPrism))) {
-            entity.hurt(this.damageSources().freeze(), DAMAGE);
+            entity.hurt(FrostDamage.of(this.level(), FrostDamage.ICE_SHARD, this), DAMAGE);
         }
         this.discard();
     }
@@ -93,6 +95,6 @@ public class StormIceShard extends Entity implements net.minecraft.world.entity.
 
     @Override
     public net.minecraft.world.item.ItemStack getItem() {
-        return new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.PACKED_ICE);
+        return new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.POINTED_DRIPSTONE);
     }
 }

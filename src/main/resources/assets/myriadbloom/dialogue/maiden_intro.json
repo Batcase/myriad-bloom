@@ -1,0 +1,44 @@
+{
+  "speaker": {
+    "zh": "冰封的少女",
+    "en": "Sealed Maiden"
+  },
+  "lines": [
+    {
+      "text": {
+        "zh": "……你终于来了。",
+        "en": "...You finally came."
+      },
+      "options": [
+        {
+          "text": {
+            "zh": "你是谁？",
+            "en": "Who are you?"
+          },
+          "next": 1
+        },
+        {
+          "text": {
+            "zh": "（沉默）",
+            "en": "(Stay silent)"
+          },
+          "next": 2
+        }
+      ]
+    },
+    {
+      "text": {
+        "zh": "我是被留在这里的见证者。",
+        "en": "I am the witness left behind here."
+      },
+      "options": []
+    },
+    {
+      "text": {
+        "zh": "……时间会告诉你答案。",
+        "en": "...Time will give you the answer."
+      },
+      "options": []
+    }
+  ]
+}

@@ -189,7 +189,7 @@ public final class WarmthMechanic implements EnvironmentMechanic {
 
         applySlowdown(player, warmth <= SLOW_THRESHOLD);
         if (warmth <= 0 && player.tickCount % DAMAGE_INTERVAL == 0) {
-            player.hurt(player.damageSources().freeze(), 1.0F);
+            player.hurt(FrostDamage.of(player.level(), FrostDamage.FROSTBITE, null), 1.0F);
         }
         if (warmth > 0 && state.heatLevel > 0) {
             // nothing extra: the enchantment only slows the loss

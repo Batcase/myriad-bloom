@@ -1,5 +1,7 @@
 package com.myriadbloom.world.entity;
 
+import com.myriadbloom.world.FrostDamage;
+
 import java.util.EnumSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -111,6 +113,11 @@ public class OriginApe extends Monster {
     @Override
     public void aiStep() {
         super.aiStep();
+        if (!this.level().isClientSide && this.tickCount % 100 == 0
+                && this.level() instanceof net.minecraft.server.level.ServerLevel __s) {
+            com.myriadbloom.world.BossSites.recordAt(__s,
+                    com.myriadbloom.api.MyriadBloomApi.id("origin_ape"), this.blockPosition());
+        }
         if (this.level().isClientSide) {
             if (this.getAnimState() == 2) {
                 this.animationTicks++;
@@ -157,6 +164,10 @@ public class OriginApe extends Monster {
     /** Bursts into snowflakes and leaves the giant chest behind. */
     @Override
     public void die(DamageSource source) {
+        if (this.level() instanceof net.minecraft.server.level.ServerLevel __site) {
+            com.myriadbloom.world.BossSites.clearAt(__site,
+                    com.myriadbloom.api.MyriadBloomApi.id("origin_ape"));
+        }
         if (this.level() instanceof ServerLevel server && !this.isRemoved()) {
             // the whole body dissolves into snow
             for (int i = 0; i < 12; i++) {
@@ -251,7 +262,7 @@ public class OriginApe extends Monster {
                     // single target punch: only the target is hit, no area effect
                     this.ape.setAnim(4);
                     if (this.ape.distanceToSqr(target) <= ATTACK_RANGE * ATTACK_RANGE) {
-                        target.hurt(this.ape.damageSources().mobAttack(this.ape),
+                        target.hurt(FrostDamage.of(this.ape.level(), FrostDamage.ORIGIN_APE, this.ape),
                                 (float) this.ape.getAttributeValue(Attributes.ATTACK_DAMAGE));
                         if (this.ape.level() instanceof ServerLevel server) {
                             server.playSound(null, target.getX(), target.getY(), target.getZ(),
@@ -296,7 +307,7 @@ public class OriginApe extends Monster {
                 if (victim == this.ape || victim instanceof OriginApe) {
                     continue;
                 }
-                victim.hurt(this.ape.damageSources().mobAttack(this.ape), SLAM_DAMAGE);
+                victim.hurt(FrostDamage.of(this.ape.level(), FrostDamage.ORIGIN_APE, this.ape), SLAM_DAMAGE);
             }
             this.ape.setAnim(3);
             if (this.ape.level() instanceof ServerLevel server) {

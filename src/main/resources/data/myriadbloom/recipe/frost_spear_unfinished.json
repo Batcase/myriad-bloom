@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  P",
+    " I ",
+    "I  "
+  ],
+  "key": {
+    "P": {
+      "item": "myriadbloom:prism_shard"
+    },
+    "I": {
+      "item": "myriadbloom:frost_ingot"
+    }
+  },
+  "result": {
+    "id": "myriadbloom:frost_spear_unfinished",
+    "count": 1
+  }
+}

@@ -171,6 +171,39 @@ public final class BossContent {
                                     .attributes(net.minecraft.world.item.PickaxeItem.createAttributes(
                                             net.minecraft.world.item.Tiers.DIAMOND, 2.0F, -2.8F))));
 
+    /** 雪之泪：罗盘的合成材料。 */
+    public static final DeferredItem<com.myriadbloom.item.SnowTearItem> SNOW_TEAR =
+            MyriadBloom.ITEMS.register("snow_tear",
+                    () -> new com.myriadbloom.item.SnowTearItem(
+                            new net.minecraft.world.item.Item.Properties()
+                                    .rarity(net.minecraft.world.item.Rarity.RARE)));
+
+    /** 霜境罗盘：右键切换追踪的 BOSS。 */
+    public static final DeferredItem<com.myriadbloom.item.FrostCompassItem> FROST_COMPASS =
+            MyriadBloom.ITEMS.register("frost_compass",
+                    () -> new com.myriadbloom.item.FrostCompassItem(
+                            new net.minecraft.world.item.Item.Properties()
+                                    .stacksTo(1)
+                                    .rarity(net.minecraft.world.item.Rarity.EPIC)));
+
+    /** 未完成的寒霜之矛：伤害与耐久和木剑相当。 */
+    public static final DeferredItem<com.myriadbloom.item.FrostSpearItem> FROST_SPEAR_UNFINISHED =
+            MyriadBloom.ITEMS.register("frost_spear_unfinished",
+                    () -> new com.myriadbloom.item.FrostSpearItem(
+                            net.minecraft.world.item.Tiers.WOOD, 4, -2.4F, false,
+                            new net.minecraft.world.item.Item.Properties()
+                                    .rarity(net.minecraft.world.item.Rarity.RARE)
+                                    .attributes(com.myriadbloom.item.FrostSpearItem.spearAttributes(4, -2.4F))));
+
+    /** 寒霜之矛：耐久与伤害略高于钻石，命中 10% 冻结。 */
+    public static final DeferredItem<com.myriadbloom.item.FrostSpearItem> FROST_SPEAR =
+            MyriadBloom.ITEMS.register("frost_spear",
+                    () -> new com.myriadbloom.item.FrostSpearItem(
+                            com.myriadbloom.item.FrostSpearTier.INSTANCE, 5, -2.4F, true,
+                            new net.minecraft.world.item.Item.Properties()
+                                    .rarity(net.minecraft.world.item.Rarity.EPIC)
+                                    .attributes(com.myriadbloom.item.FrostSpearItem.spearAttributes(5, -2.4F))));
+
     /** 已充能的时之沙漏：20 次使用。 */
     public static final DeferredItem<com.myriadbloom.item.ChargedHourglassItem> CHARGED_HOURGLASS =
             MyriadBloom.ITEMS.register("charged_hourglass",
@@ -196,6 +229,10 @@ public final class BossContent {
         ModItems.CREATIVE_TAB_ITEMS.add(EMPOWERED_TIME_SAND);
         ModItems.CREATIVE_TAB_ITEMS.add(KNIGHT_OATH);
         ModItems.CREATIVE_TAB_ITEMS.add(CHARGED_HOURGLASS);
+        ModItems.CREATIVE_TAB_ITEMS.add(FROST_SPEAR_UNFINISHED);
+        ModItems.CREATIVE_TAB_ITEMS.add(FROST_SPEAR);
+        ModItems.CREATIVE_TAB_ITEMS.add(SNOW_TEAR);
+        ModItems.CREATIVE_TAB_ITEMS.add(FROST_COMPASS);
         ModItems.CREATIVE_TAB_ITEMS.add(ICE_CORE);
         ModItems.CREATIVE_TAB_ITEMS.add(GLACIAL_TROPHY);
         ModItems.CREATIVE_TAB_ITEMS.add(TROPHY_ITEM);

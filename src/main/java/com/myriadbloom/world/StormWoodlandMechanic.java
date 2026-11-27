@@ -79,7 +79,7 @@ public final class StormWoodlandMechanic implements EnvironmentMechanic {
         player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 60, 0, false, false, false));
         player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 0, false, false, false));
         if (player.tickCount % DAMAGE_INTERVAL == 0) {
-            player.hurt(player.damageSources().freeze(), 1.0F);
+            player.hurt(FrostDamage.of(player.level(), FrostDamage.STORM_LOST, null), 1.0F);
         }
     }
 

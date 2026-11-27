@@ -1,5 +1,7 @@
 package com.myriadbloom.world.entity;
 
+import com.myriadbloom.world.FrostDamage;
+
 import com.myriadbloom.world.ArenaGuard;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -198,7 +200,7 @@ public class GlacialConglomeration extends Monster {
             if (victim == this || victim instanceof GlacialConglomeration) {
                 continue;
             }
-            if (victim.hurt(this.damageSources().mobAttack(this), SLAM_DAMAGE)) {
+            if (victim.hurt(FrostDamage.of(this.level(), FrostDamage.GLACIAL, this), SLAM_DAMAGE)) {
                 Vec3 push = victim.position().subtract(this.position()).normalize().scale(0.8D);
                 victim.push(push.x, 0.4D, push.z);
             }
@@ -338,6 +340,10 @@ public class GlacialConglomeration extends Monster {
 
     @Override
     public void die(DamageSource source) {
+        if (this.level() instanceof net.minecraft.server.level.ServerLevel __site) {
+            com.myriadbloom.world.BossSites.clearAt(__site,
+                    com.myriadbloom.api.MyriadBloomApi.id("glacial_conglomeration"));
+        }
         if (this.level() instanceof ServerLevel server) {
             ArenaGuard.of(server).release(this.blockPosition());
             server.playSound(null, this.getX(), this.getY(), this.getZ(),
@@ -346,6 +352,22 @@ public class GlacialConglomeration extends Monster {
         this.bossEvent.removeAllPlayers();
         if (source.getEntity() instanceof ServerPlayer killer) {
             com.myriadbloom.world.AdvancementAward.award(killer, "giant");
+                // 用未完成的寒霜之矛补上最后一刀：让它成型
+                var held = killer.getMainHandItem();
+                if (held.is(com.myriadbloom.BossContent.FROST_SPEAR_UNFINISHED.get())) {
+                    var completed = new net.minecraft.world.item.ItemStack(
+                            com.myriadbloom.BossContent.FROST_SPEAR.get());
+                    if (held.getDamageValue() > 0) {
+                        completed.setDamageValue(Math.min(held.getDamageValue(),
+                                completed.getMaxDamage() - 1));
+                    }
+                    killer.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, completed);
+                    killer.level().playSound(null, killer.blockPosition(),
+                            net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME,
+                            net.minecraft.sounds.SoundSource.PLAYERS, 2.0F, 1.2F);
+                    com.myriadbloom.MyriadBloom.LOGGER.info("Frost spear completed for {}",
+                            killer.getGameProfile().getName());
+                }
         }
         super.die(source);
     }

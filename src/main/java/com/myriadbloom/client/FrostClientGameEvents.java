@@ -54,4 +54,35 @@ public final class FrostClientGameEvents {
 
     private FrostClientGameEvents() {
     }
+    @net.neoforged.bus.api.SubscribeEvent
+    public static void addReloadListeners(
+            net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent event) {
+        event.registerReloadListener(new com.myriadbloom.client.dialogue.DialogueManager());
+    }
+
+    @net.neoforged.bus.api.SubscribeEvent
+    public static void onClientTick(net.neoforged.neoforge.client.event.ClientTickEvent.Post event) {
+        var minecraft = net.minecraft.client.Minecraft.getInstance();
+        if (minecraft.player == null || minecraft.screen != null) {
+            return;
+        }
+        if (!minecraft.options.keyUse.consumeClick()) {
+            return;
+        }
+        if (!(minecraft.hitResult instanceof net.minecraft.world.phys.EntityHitResult hit)) {
+            return;
+        }
+        var entity = hit.getEntity();
+        for (String tag : entity.getTags()) {
+            if (!tag.startsWith("dialogue.")) {
+                continue;
+            }
+            var dialogue = com.myriadbloom.client.dialogue.DialogueManager.get(
+                    tag.substring("dialogue.".length()));
+            if (dialogue != null) {
+                minecraft.setScreen(new com.myriadbloom.client.dialogue.DialogueScreen(dialogue, entity));
+            }
+            return;
+        }
+    }
 }

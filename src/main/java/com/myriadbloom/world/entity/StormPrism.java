@@ -1,5 +1,7 @@
 package com.myriadbloom.world.entity;
 
+import com.myriadbloom.world.FrostDamage;
+
 import com.myriadbloom.ModMobEffects;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -123,6 +125,11 @@ public class StormPrism extends Monster {
     @Override
     public void aiStep() {
         super.aiStep();
+        if (!this.level().isClientSide && this.tickCount % 100 == 0
+                && this.level() instanceof net.minecraft.server.level.ServerLevel __s) {
+            com.myriadbloom.world.BossSites.recordAt(__s,
+                    com.myriadbloom.api.MyriadBloomApi.id("storm_prism"), this.blockPosition());
+        }
         if (this.level().isClientSide) {
             return;
         }
@@ -257,7 +264,7 @@ public class StormPrism extends Monster {
         double travelled = player.position().distanceTo(this.knockbackStart);
         boolean hitWall = travelled < 1.2D;
         float damage = hitWall ? SKILL2_WALL_DAMAGE : SKILL2_DAMAGE;
-        player.hurt(this.damageSources().mobAttack(this), damage);
+        player.hurt(FrostDamage.of(this.level(), FrostDamage.STORM_PRISM, this), damage);
         server.sendParticles(hitWall ? ParticleTypes.EXPLOSION : ParticleTypes.SNOWFLAKE,
                 player.getX(), player.getY() + 1.0D, player.getZ(), 12, 0.4D, 0.4D, 0.4D, 0.05D);
         this.knockbackPending = false;
@@ -293,10 +300,10 @@ public class StormPrism extends Monster {
             entity.setDeltaMovement(0.0D, motion.y, 0.0D);
             entity.hurtMarked = true;
             if (left % 20 == 0 && left > 0) {
-                entity.hurt(this.damageSources().freeze(), SKILL3_TICK_DAMAGE);
+                entity.hurt(FrostDamage.of(this.level(), FrostDamage.STORM_PRISM, this), SKILL3_TICK_DAMAGE);
             }
             if (left <= 0) {
-                entity.hurt(this.damageSources().mobAttack(this), SKILL3_END_DAMAGE);
+                entity.hurt(FrostDamage.of(this.level(), FrostDamage.STORM_PRISM, this), SKILL3_END_DAMAGE);
                 done.add(entry.getKey());
             } else {
                 entry.setValue(left);
@@ -318,6 +325,10 @@ public class StormPrism extends Monster {
 
     @Override
     public void die(DamageSource source) {
+        if (this.level() instanceof net.minecraft.server.level.ServerLevel __site) {
+            com.myriadbloom.world.BossSites.clearAt(__site,
+                    com.myriadbloom.api.MyriadBloomApi.id("storm_prism"));
+        }
         this.bossEvent.removeAllPlayers();
         if (this.level() instanceof ServerLevel server) {
             server.sendParticles(ParticleTypes.END_ROD, this.getX(), this.getY() + 3.0D, this.getZ(),
