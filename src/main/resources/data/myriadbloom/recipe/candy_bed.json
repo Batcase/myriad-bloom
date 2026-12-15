@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "PPP"
+  ],
+  "key": {
+    "G": {
+      "tag": "myriadbloom:bubblegum"
+    },
+    "P": {
+      "item": "myriadbloom:candy_planks"
+    }
+  },
+  "result": {
+    "id": "myriadbloom:candy_bed",
+    "count": 1
+  }
+}

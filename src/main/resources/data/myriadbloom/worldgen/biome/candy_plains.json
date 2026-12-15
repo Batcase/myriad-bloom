@@ -28,7 +28,8 @@
     [],
     [],
     [
-      "myriadbloom:lollipop"
+      "myriadbloom:lollipop",
+      "myriadbloom:candy_tree"
     ],
     [
       "myriadbloom:marshmallow_cloud"
@@ -54,7 +55,14 @@
       }
     ],
     "misc": [],
-    "monster": [],
+    "monster": [
+      {
+        "type": "myriadbloom:candy_tree_man",
+        "weight": 3,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ],
     "underground_water_creature": [],
     "water_ambient": [],
     "water_creature": []

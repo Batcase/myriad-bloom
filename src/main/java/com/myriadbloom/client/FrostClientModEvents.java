@@ -37,6 +37,10 @@ public final class FrostClientModEvents {
             ResourceLocation.fromNamespaceAndPath(MyriadBloom.MODID, "candy_cow_lollipops"), "main");
 
     /** Model layer of the ten block tall origin ape. */
+    /** Model layer of 糖果树人. */
+    public static final ModelLayerLocation CANDY_TREE_MAN = new ModelLayerLocation(
+            ResourceLocation.fromNamespaceAndPath(MyriadBloom.MODID, "candy_tree_man"), "main");
+
     /** Model layer of 时间维护者. */
     public static final ModelLayerLocation TIME_KEEPER = new ModelLayerLocation(
             ResourceLocation.fromNamespaceAndPath(MyriadBloom.MODID, "time_keeper"), "main");
@@ -60,6 +64,7 @@ public final class FrostClientModEvents {
         event.registerLayerDefinition(OriginApeTrophyLayer.LAYER, OriginApeTrophyLayer::createBodyLayer);
         event.registerLayerDefinition(SEALED_MAIDEN, SealedMaidenModel::createBodyLayer);
         event.registerLayerDefinition(TIME_KEEPER, TimeKeeperModel::createBodyLayer);
+        event.registerLayerDefinition(CANDY_TREE_MAN, CandyTreeManModel::createBodyLayer);
         event.registerLayerDefinition(GlacialTrophyLayer.LAYER, GlacialTrophyLayer::createBodyLayer);
         event.registerLayerDefinition(GLACIAL_CONGLOMERATION, GlacialConglomerationModel::createBodyLayer);
         event.registerLayerDefinition(ORIGIN_APE, OriginApeModel::createBodyLayer);

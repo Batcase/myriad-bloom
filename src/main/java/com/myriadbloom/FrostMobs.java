@@ -206,6 +206,16 @@ public final class FrostMobs {
                             .fireImmune()
                             .build("magic_circle"));
 
+    /** 糖果树人：伪装成糖树的糖果世界怪物。 */
+    public static final net.neoforged.neoforge.registries.DeferredHolder<EntityType<?>,
+            EntityType<com.myriadbloom.world.entity.CandyTreeMan>> CANDY_TREE_MAN =
+            MyriadBloom.ENTITY_TYPES.register("candy_tree_man",
+                    () -> EntityType.Builder.of(com.myriadbloom.world.entity.CandyTreeMan::new,
+                                    MobCategory.MONSTER)
+                            .sized(1.2F, 2.6F)
+                            .clientTrackingRange(10)
+                            .build("candy_tree_man"));
+
     /** 时间维护者：时之虚空的 BOSS。 */
     public static final net.neoforged.neoforge.registries.DeferredHolder<EntityType<?>,
             EntityType<com.myriadbloom.world.entity.TimeKeeper>> TIME_KEEPER =
@@ -230,6 +240,8 @@ public final class FrostMobs {
         event.put(STORM_PRISM.get(), StormPrism.prismAttributes().build());
         event.put(SEALED_MAIDEN.get(), com.myriadbloom.world.entity.SealedMaiden.maidenAttributes().build());
         event.put(TIME_KEEPER.get(), com.myriadbloom.world.entity.TimeKeeper.keeperAttributes().build());
+        event.put(CANDY_TREE_MAN.get(), com.myriadbloom.world.entity.CandyTreeMan.treeManAttributes().build());
+
     }
 
     public static void bootstrap() {

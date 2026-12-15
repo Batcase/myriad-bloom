@@ -42,6 +42,7 @@ public final class FrostEntityRenderers {
         event.registerEntityRenderer(FrostMobs.SEALED_MAIDEN.get(), SealedMaidenRenderer::new);
         event.registerEntityRenderer(FrostMobs.MAGIC_CIRCLE.get(), MagicCircleRenderer::new);
         event.registerEntityRenderer(FrostMobs.TIME_KEEPER.get(), TimeKeeperRenderer::new);
+        event.registerEntityRenderer(FrostMobs.CANDY_TREE_MAN.get(), CandyTreeManRenderer::new);
         event.registerBlockEntityRenderer(com.myriadbloom.BossContent.TROPHY_ENTITY.get(),
                 TrophyRenderer::new);
     }

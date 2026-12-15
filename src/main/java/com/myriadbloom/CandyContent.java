@@ -21,6 +21,48 @@ import net.neoforged.neoforge.registries.DeferredItem;
  */
 public final class CandyContent {
     /** Candy: half a shank, eaten twice as fast, and it costs half a flask of thirst. */
+    /** 易形核心：糖果树人的稀有掉落。 */
+    public static final DeferredItem<Item> SHAPE_CORE = MyriadBloom.ITEMS.register("shape_core",
+            () -> new Item(new net.minecraft.world.item.Item.Properties()
+                    .rarity(net.minecraft.world.item.Rarity.RARE)));
+
+    /** 糖果树干：奶白色木头。 */
+    public static final DeferredBlock<net.minecraft.world.level.block.RotatedPillarBlock> CANDY_LOG =
+            MyriadBloom.BLOCKS.register("candy_log",
+                    () -> new net.minecraft.world.level.block.RotatedPillarBlock(
+                            net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+                                    .mapColor(net.minecraft.world.level.material.MapColor.TERRACOTTA_WHITE)
+                                    .strength(2.0F, 6.0F)
+                                    .sound(net.minecraft.world.level.block.SoundType.WOOD)));
+
+    public static final DeferredItem<BlockItem> CANDY_LOG_ITEM =
+            MyriadBloom.ITEMS.registerSimpleBlockItem("candy_log", CANDY_LOG);
+
+    /** 糖果木板。 */
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> CANDY_PLANKS =
+            MyriadBloom.BLOCKS.register("candy_planks",
+                    () -> new net.minecraft.world.level.block.Block(
+                            net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+                                    .mapColor(net.minecraft.world.level.material.MapColor.TERRACOTTA_WHITE)
+                                    .strength(2.0F, 6.0F)
+                                    .sound(net.minecraft.world.level.block.SoundType.WOOD)));
+
+    public static final DeferredItem<BlockItem> CANDY_PLANKS_ITEM =
+            MyriadBloom.ITEMS.registerSimpleBlockItem("candy_planks", CANDY_PLANKS);
+
+    /** 糖果床。 */
+    public static final DeferredBlock<com.myriadbloom.world.block.CandyBedBlock> CANDY_BED =
+            MyriadBloom.BLOCKS.register("candy_bed",
+                    () -> new com.myriadbloom.world.block.CandyBedBlock(
+                            net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+                                    .mapColor(net.minecraft.world.level.material.MapColor.COLOR_PINK)
+                                    .strength(0.2F)
+                                    .sound(net.minecraft.world.level.block.SoundType.WOOD)
+                                    .noOcclusion()));
+
+    public static final DeferredItem<BlockItem> CANDY_BED_ITEM =
+            MyriadBloom.ITEMS.registerSimpleBlockItem("candy_bed", CANDY_BED);
+
     public static final DeferredItem<Item> CANDY = MyriadBloom.ITEMS.register("candy",
             () -> new Item(new Item.Properties().food(new FoodProperties.Builder()
                     .nutrition(1).saturationModifier(0.1F).fast().build())));
@@ -88,6 +130,11 @@ public final class CandyContent {
 
     public static void bootstrap() {
         ModItems.CREATIVE_TAB_ITEMS.add(CANDY);
+        ModItems.CREATIVE_TAB_ITEMS.add(CANDY_LOG_ITEM);
+        ModItems.CREATIVE_TAB_ITEMS.add(CANDY_PLANKS_ITEM);
+        ModItems.CREATIVE_TAB_ITEMS.add(CANDY_BED_ITEM);
+        CandyBubblegum.tabItems().forEach(ModItems.CREATIVE_TAB_ITEMS::add);
+        ModItems.CREATIVE_TAB_ITEMS.add(SHAPE_CORE);
         ModItems.CREATIVE_TAB_ITEMS.add(CANDY_CORN);
         ModItems.CREATIVE_TAB_ITEMS.add(CANDY_LOLLIPOP);
         ModItems.CREATIVE_TAB_ITEMS.add(CANDY_CORN_BLOCK_ITEM);

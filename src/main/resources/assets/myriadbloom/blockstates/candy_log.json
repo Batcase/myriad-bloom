@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "myriadbloom:block/candy_log"
+    },
+    "axis=z": {
+      "model": "myriadbloom:block/candy_log",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "myriadbloom:block/candy_log",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

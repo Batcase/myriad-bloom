@@ -102,6 +102,7 @@ public final class MyriadBloom {
         FEATURES.register("storm_entrance", () -> new com.myriadbloom.world.gen.StormEntranceFeature());
         FEATURES.register("burn_tree", () -> new com.myriadbloom.world.gen.BurnTreeFeature());
         FEATURES.register("burnt_ruins", () -> new com.myriadbloom.world.gen.BurntRuinsFeature());
+        FEATURES.register("candy_tree", () -> new com.myriadbloom.world.gen.CandyTreeFeature());
         // The snow fortress is a structure now (see FrostStructures), not a placed feature.
 
         // Force class initialisation so all holders above are populated before registration.

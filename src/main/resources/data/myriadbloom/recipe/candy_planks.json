@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "myriadbloom:candy_log"
+    }
+  ],
+  "result": {
+    "id": "myriadbloom:candy_planks",
+    "count": 4
+  }
+}
