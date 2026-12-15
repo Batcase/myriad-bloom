@@ -31,6 +31,14 @@ public final class FrostCompassOverlay {
         if (!(stack.getItem() instanceof FrostCompassItem)) {
             return;
         }
+        // 离开霜境：罗盘受伟力干扰，左上角文字变成乱码，表盘不再显示目标指针。
+        if (!com.myriadbloom.api.MyriadBloomApi.isMyriadBloom(player.level())) {
+            var garbled = Component.literal("锟斤拷锟斤拷  ????  ??")
+                    .withStyle(net.minecraft.ChatFormatting.OBFUSCATED);
+            graphics.drawString(minecraft.font, garbled, 28, 6, 0xFFC080FF, true);
+            graphics.blit(DIAL, 6, 2, 0, 0, 18, 18, 18, 18);
+            return;
+        }
         var data = stack.get(DataComponents.CUSTOM_DATA);
         if (data == null) {
             return;

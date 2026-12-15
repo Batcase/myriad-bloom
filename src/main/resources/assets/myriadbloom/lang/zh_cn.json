@@ -279,5 +279,8 @@
   "block.myriadbloom.green_bubblegum": "绿色泡泡糖",
   "block.myriadbloom.red_bubblegum": "红色泡泡糖",
   "block.myriadbloom.black_bubblegum": "黑色泡泡糖",
-  "block.myriadbloom.candy_bed.cannot_sleep": "现在还不是睡觉的时候"
+  "block.myriadbloom.candy_bed.cannot_sleep": "现在还不是睡觉的时候",
+  "block.myriadbloom.candy_lamp": "糖果灯",
+  "structure.myriadbloom.candy_pavilion": "糖果水榭",
+  "item.myriadbloom.frost_compass.unusable": "被深不可测的伟力所影响，无法使用"
 }

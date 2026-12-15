@@ -79,6 +79,7 @@ public final class MyriadBloom {
         BIOME_SOURCES.register(modEventBus);
         STRUCTURE_PROCESSORS.register(modEventBus);
         com.myriadbloom.world.gen.FrostStructures.register(modEventBus);
+        com.myriadbloom.world.gen.CandyStructures.register(modEventBus);
         EmberContent.ARMOR_MATERIALS.register(modEventBus);
         BossContent.BLOCK_ENTITIES.register(modEventBus);
         ModMobEffects.MOB_EFFECTS.register(modEventBus);

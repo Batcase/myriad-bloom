@@ -279,9 +279,12 @@ public class CandyTerrainFeature extends Feature<NoneFeatureConfiguration> {
                 }
                 BlockState fill = candy[voronoiColor(chunkMinX + x, chunkMinZ + z, CANDY_CELL, 0x1F123BB5)];
 
-                // 1) void between the sugar frost floor and the terrain mass -> solid candy
+                // 1) void between the sugar frost floor and the terrain mass -> solid candy.
+                //    The sugar frost floor is undulating (its top can be anywhere between Y=0 and Y=6),
+                //    so start at Y=1 instead of Y=7: otherwise columns whose floor is lower than Y=6
+                //    are left with an air gap between the sugar frost and the candy terrain above it.
                 int low = bottom[z][x];
-                for (int y = CandyFloorFeature.SUGAR_MAX + 1; y < low; y++) {
+                for (int y = CandyFloorFeature.BEDROCK_MAX + 1; y < low; y++) {
                     BlockPos pos = new BlockPos(chunkMinX + x, y, chunkMinZ + z);
                     if (chunk.getBlockState(pos).isAir()) {
                         level.setBlock(pos, fill, 2);
@@ -308,6 +311,40 @@ public class CandyTerrainFeature extends Feature<NoneFeatureConfiguration> {
 
                 // 3) surface decoration: rare jelly piles, otherwise candy plants
                 decorate(level, chunkMinX + x, chunkMinZ + z, Math.max(top, floor));
+            }
+        }
+    }
+
+    /**
+     * Retroactive repair for chunks that were generated before the void seal started at Y=1.
+     *
+     * <p>Those chunks can contain a band of air between the undulating sugar frost floor (top at
+     * Y=0..6) and the candy terrain starting at Y=7. Every air block in Y=1..6 is filled with the
+     * same Voronoi candy colour that the column's terrain uses; sugar frost, bedrock and syrup are
+     * left untouched. Called when an old chunk is loaded, so existing worlds are repaired as the
+     * player visits them.</p>
+     */
+    public static void repairLegacyGap(ChunkAccess chunk, int chunkMinX, int chunkMinZ) {
+        ensureStates();
+        BlockState[] candy = candyStates;
+        for (int z = 0; z < 16; z++) {
+            for (int x = 0; x < 16; x++) {
+                BlockState fill = candy[voronoiColor(chunkMinX + x, chunkMinZ + z,
+                        CANDY_CELL, 0x1F123BB5)];
+                for (int y = 1; y <= CandyFloorFeature.SUGAR_MAX; y++) {
+                    BlockPos pos = new BlockPos(chunkMinX + x, y, chunkMinZ + z);
+                    if (chunk.getBlockState(pos).isAir()) {
+                        chunk.setBlockState(pos, fill, false);
+                    }
+                }
+                // Old chunks still have vanilla deepslate below the bedrock band; remove
+                // everything below bedrock (Y <= -4) to leave void under the candy floor.
+                for (int y = chunk.getMinBuildHeight(); y <= CandyFloorFeature.VOID_TOP; y++) {
+                    BlockPos pos = new BlockPos(chunkMinX + x, y, chunkMinZ + z);
+                    if (!chunk.getBlockState(pos).isAir()) {
+                        chunk.setBlockState(pos, Blocks.AIR.defaultBlockState(), false);
+                    }
+                }
             }
         }
     }

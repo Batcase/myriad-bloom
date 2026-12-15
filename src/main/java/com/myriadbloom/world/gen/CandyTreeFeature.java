@@ -45,47 +45,29 @@ public class CandyTreeFeature extends Feature<NoneFeatureConfiguration> {
             level.setBlock(base.above(y), log, 3);
         }
 
-        // 云杉式树冠：从顶端往下，一圈圈半径 0/1/2 交替
-        int y = top;
-        int radius = 0;
-        while (y > 2) {
-            // 每层铺一个圆盘
-            int r = radius;
+        // 云杉式树冠：从顶端向下半径逐层递增的塔形
+        int canopyTop = top;
+        int layer = 0;
+        for (int y = canopyTop; y >= 2; y--) {
+            int r = Math.min(3, (layer + 1) / 2);
             for (int dx = -r; dx <= r; dx++) {
                 for (int dz = -r; dz <= r; dz++) {
-                    if (Math.abs(dx) + Math.abs(dz) > r + 1) {
+                    if (dx * dx + dz * dz > r * r + 1) {
                         continue;
                     }
-                    if (dx == 0 && dz == 0 && y != top) {
+                    if (dx == 0 && dz == 0 && y != canopyTop) {
+                        continue;
+                    }
+                    if (r > 0 && Math.abs(dx) == r && Math.abs(dz) == r && random.nextInt(3) == 0) {
                         continue;
                     }
                     BlockPos pos = base.above(y).offset(dx, 0, dz);
                     if (level.getBlockState(pos).isAir() || level.getBlockState(pos).is(log.getBlock())) {
-                        if (Math.abs(dx) == r || Math.abs(dz) == r || r == 0) {
-                            level.setBlock(pos, leaves, 3);
-                        }
+                        level.setBlock(pos, leaves, 3);
                     }
                 }
             }
-            // 层与层之间的“下垂”
-            if (radius == 2) {
-                for (int dx = -1; dx <= 1; dx++) {
-                    for (int dz = -1; dz <= 1; dz++) {
-                        if (dx == 0 && dz == 0) {
-                            continue;
-                        }
-                        BlockPos pos = base.above(y - 1).offset(dx, 0, dz);
-                        if (level.getBlockState(pos).isAir()) {
-                            level.setBlock(pos, leaves, 3);
-                        }
-                    }
-                }
-            }
-            y -= (radius == 2 ? 2 : 1);
-            radius = radius == 0 ? 1 : (radius == 1 ? 2 : 1);
-            if (y <= top - 2 && radius == 2) {
-                radius = 1;
-            }
+            layer++;
         }
 
         // 顶部尖

@@ -1,0 +1,9 @@
+{
+  "type": "myriadbloom:candy_pavilion",
+  "biomes": [
+    "myriadbloom:candy_plains"
+  ],
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "none"
+}

@@ -8,6 +8,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Pose;
@@ -31,6 +32,11 @@ public class CandyTreeMan extends Monster {
             SynchedEntityData.defineId(CandyTreeMan.class, EntityDataSerializers.INT);
     /** 苏醒动画总时长。 */
     public static final int WAKE_TICKS = 40;
+    /** 攻击动画（Blender Attack 动作）在游戏内持续的 tick 数。 */
+    public static final int ATTACK_TICKS = 20;
+    /** 攻击动画剩余 tick（同步到客户端驱动模型）。 */
+    private static final EntityDataAccessor<Integer> DATA_ATTACK =
+            SynchedEntityData.defineId(CandyTreeMan.class, EntityDataSerializers.INT);
 
     public CandyTreeMan(EntityType<? extends Monster> type, Level level) {
         super(type, level);
@@ -42,7 +48,7 @@ public class CandyTreeMan extends Monster {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 30.0D)
                 .add(Attributes.ATTACK_DAMAGE, 4.0D)
-                .add(Attributes.MOVEMENT_SPEED, 0.15D)
+                .add(Attributes.MOVEMENT_SPEED, 0.30D)
                 .add(Attributes.FOLLOW_RANGE, 24.0D);
     }
 
@@ -51,6 +57,7 @@ public class CandyTreeMan extends Monster {
         super.defineSynchedData(builder);
         builder.define(DATA_DISGUISED, true);
         builder.define(DATA_WAKE, 0);
+        builder.define(DATA_ATTACK, 0);
     }
 
     /** 只在实心地面、光照允许的地方自然生成。 */
@@ -59,8 +66,9 @@ public class CandyTreeMan extends Monster {
                                                   net.minecraft.world.entity.MobSpawnType reason,
                                                   net.minecraft.core.BlockPos pos,
                                                   net.minecraft.util.RandomSource random) {
-        return level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(),
-                net.minecraft.core.Direction.UP)
+        var below = level.getBlockState(pos.below());
+        return below.isFaceSturdy(level, pos.below(), net.minecraft.core.Direction.UP)
+                && !below.is(net.minecraft.tags.BlockTags.LEAVES)
                 && net.minecraft.world.entity.monster.Monster.checkMonsterSpawnRules(type, level, reason, pos, random);
     }
 
@@ -78,11 +86,30 @@ public class CandyTreeMan extends Monster {
         return this.entityData.get(DATA_WAKE);
     }
 
+    public int attackTicks() {
+        return this.entityData.get(DATA_ATTACK);
+    }
+
+    public int deathTicks() {
+        return this.deathTime;
+    }
+
+    @Override
+    public boolean doHurtTarget(Entity target) {
+        if (!this.level().isClientSide) {
+            this.entityData.set(DATA_ATTACK, ATTACK_TICKS);
+        }
+        return super.doHurtTarget(target);
+    }
+
     @Override
     public void aiStep() {
         super.aiStep();
         if (this.level().isClientSide) {
             return;
+        }
+        if (this.attackTicks() > 0) {
+            this.entityData.set(DATA_ATTACK, this.attackTicks() - 1);
         }
         if (this.disguised()) {
             Player nearby = this.level().getNearestPlayer(this, 6.0D);
@@ -122,8 +149,8 @@ public class CandyTreeMan extends Monster {
 
     @Override
     public EntityDimensions getDefaultDimensions(Pose pose) {
-        return this.disguised() ? EntityDimensions.scalable(1.8F, 4.6F)
-                : EntityDimensions.scalable(1.8F, 3.6F);
+        // 新模型约 5.04 格高（树冠顶到底部），宽约 1.96 格
+        return EntityDimensions.scalable(1.9F, 5.1F);
     }
 
     @Override

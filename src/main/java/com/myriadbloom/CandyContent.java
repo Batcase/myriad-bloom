@@ -89,6 +89,17 @@ public final class CandyContent {
     public static final DeferredItem<BlockItem> CANDY_CORN_BLOCK_ITEM =
             MyriadBloom.ITEMS.registerSimpleBlockItem("candy_corn_block", CANDY_CORN_BLOCK);
 
+    /** 糖果灯：有糖果纹理的光源方块，亮度 14（与原版火把相当）。 */
+    public static final DeferredBlock<Block> CANDY_LAMP = MyriadBloom.BLOCKS.register("candy_lamp",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_YELLOW)
+                    .strength(0.3F)
+                    .lightLevel(state -> 14)
+                    .sound(SoundType.GLASS)));
+
+    public static final DeferredItem<BlockItem> CANDY_LAMP_ITEM =
+            MyriadBloom.ITEMS.registerSimpleBlockItem("candy_lamp", CANDY_LAMP);
+
     /** Sweet grass block: the candy dimension's grass replacement (wafer bottom, pink grass top). */
     public static final DeferredBlock<Block> SWEET_GRASS_BLOCK = MyriadBloom.BLOCKS.register(
             "candy_grass_block",
@@ -138,6 +149,7 @@ public final class CandyContent {
         ModItems.CREATIVE_TAB_ITEMS.add(CANDY_CORN);
         ModItems.CREATIVE_TAB_ITEMS.add(CANDY_LOLLIPOP);
         ModItems.CREATIVE_TAB_ITEMS.add(CANDY_CORN_BLOCK_ITEM);
+        ModItems.CREATIVE_TAB_ITEMS.add(CANDY_LAMP_ITEM);
         ModItems.CREATIVE_TAB_ITEMS.add(SWEET_GRASS_BLOCK_ITEM);
         ModItems.CREATIVE_TAB_ITEMS.add(SWEET_GRASS_ITEM);
         ModItems.CREATIVE_TAB_ITEMS.add(CANDY_GRASS_ITEM);

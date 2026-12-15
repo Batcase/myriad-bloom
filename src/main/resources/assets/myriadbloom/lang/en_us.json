@@ -279,5 +279,8 @@
   "block.myriadbloom.green_bubblegum": "Green Bubblegum",
   "block.myriadbloom.red_bubblegum": "Red Bubblegum",
   "block.myriadbloom.black_bubblegum": "Black Bubblegum",
-  "block.myriadbloom.candy_bed.cannot_sleep": "You can't sleep right now"
+  "block.myriadbloom.candy_bed.cannot_sleep": "You can't sleep right now",
+  "block.myriadbloom.candy_lamp": "Candy Lamp",
+  "structure.myriadbloom.candy_pavilion": "Candy Pavilion",
+  "item.myriadbloom.frost_compass.unusable": "Influenced by an unfathomable power; it cannot be used."
 }

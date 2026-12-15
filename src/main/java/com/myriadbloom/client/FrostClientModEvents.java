@@ -85,6 +85,10 @@ public final class FrostClientModEvents {
                     if (!(entity instanceof net.minecraft.world.entity.player.Player player)) {
                         return 0.0F;
                     }
+                    // 出了霜境罗盘失效，指针回到默认角度
+                    if (!com.myriadbloom.api.MyriadBloomApi.isMyriadBloom(player.level())) {
+                        return 0.0F;
+                    }
                     var data = stack.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
                     if (data == null) {
                         return 0.0F;

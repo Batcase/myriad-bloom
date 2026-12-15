@@ -69,7 +69,9 @@ public class CandyFloorFeature extends Feature<NoneFeatureConfiguration> {
                 int worldX = chunkMinX + localX;
                 int worldZ = chunkMinZ + localZ;
                 int target = sugarHeight(worldX, worldZ);
-                for (int y = VOID_TOP; y <= SUGAR_MAX; y++) {
+                // Clear all the way down to the world bottom, so no vanilla deepslate is left
+                // underneath the bedrock band: below the candy floor there is void.
+                for (int y = minY; y <= SUGAR_MAX; y++) {
                     LevelChunkSection section = sections[(y - minY) >> 4];
                     int localY = y & 15;
                     BlockState state = air;

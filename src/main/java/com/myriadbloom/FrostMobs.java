@@ -122,6 +122,12 @@ public final class FrostMobs {
                 net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (type, level, spawnType, pos, random) -> true,
                 net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        // 糖果树人必须站在实心地面上，不能生成在树冠/空中
+        event.register(CANDY_TREE_MAN.get(),
+                net.minecraft.world.entity.SpawnPlacementTypes.ON_GROUND,
+                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.myriadbloom.world.entity.CandyTreeMan::checkTreeManSpawnRules,
+                net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent.Operation.REPLACE);
         // animals that appear in the realm biome spawn lists still need an explicit placement rule,
         // otherwise NeoForge logs an error on every world start
         for (net.neoforged.neoforge.registries.DeferredHolder<EntityType<?>, ? extends EntityType<?>> animal
@@ -212,7 +218,7 @@ public final class FrostMobs {
             MyriadBloom.ENTITY_TYPES.register("candy_tree_man",
                     () -> EntityType.Builder.of(com.myriadbloom.world.entity.CandyTreeMan::new,
                                     MobCategory.MONSTER)
-                            .sized(1.2F, 2.6F)
+                            .sized(1.9F, 5.1F)
                             .clientTrackingRange(10)
                             .build("candy_tree_man"));
 

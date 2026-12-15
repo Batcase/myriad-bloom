@@ -1,6 +1,5 @@
 package com.myriadbloom.world;
 
-import com.myriadbloom.FrostConfig;
 import com.myriadbloom.api.EnvironmentMechanic;
 import com.myriadbloom.api.MyriadBloomApi;
 import net.minecraft.core.particles.ParticleTypes;
@@ -28,7 +27,8 @@ public final class BlizzardMechanic implements EnvironmentMechanic {
 
     @Override
     public void onLevelTick(ServerLevel level) {
-        if (!FrostConfig.BLIZZARD_ENABLED.get()) {
+        // 仅霜境：此前没有维度判断，导致糖果世界也会下雪
+        if (!FrostWeather.isBlizzard(level)) {
             return;
         }
         if (level.getGameTime() % 4L != 0L) {

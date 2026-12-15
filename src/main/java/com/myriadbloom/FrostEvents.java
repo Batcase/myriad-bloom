@@ -169,6 +169,28 @@ public final class FrostEvents {
         com.myriadbloom.world.event.StasisHandler.clearAnchors();
     }
 
+    /**
+     * Repairs the old candy terrain gap as already-generated chunks are loaded.
+     *
+     * <p>Chunks generated before the void-seal fix can have an air layer between the sugar frost
+     * floor and the candy terrain. New chunks are already generated correctly, so only old chunks
+     * are repaired here.</p>
+     */
+    @SubscribeEvent
+    public void onChunkLoad(net.neoforged.neoforge.event.level.ChunkEvent.Load event) {
+        if (event.isNewChunk()) {
+            return;
+        }
+        if (!(event.getLevel() instanceof ServerLevel level) || !MyriadBloomApi.isCandy(level)) {
+            return;
+        }
+        net.minecraft.world.level.chunk.ChunkAccess chunk = event.getChunk();
+        net.minecraft.world.level.ChunkPos chunkPos = chunk.getPos();
+        com.myriadbloom.world.gen.CandyTerrainFeature.repairLegacyGap(chunk,
+                chunkPos.getMinBlockX(), chunkPos.getMinBlockZ());
+        chunk.setUnsaved(true);
+    }
+
     @SubscribeEvent
     public void onLevelTick(LevelTickEvent.Post event) {
         if (!(event.getLevel() instanceof ServerLevel level)) {

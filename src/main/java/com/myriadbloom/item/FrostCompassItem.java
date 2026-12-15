@@ -1,5 +1,6 @@
 package com.myriadbloom.item;
 
+import com.myriadbloom.api.MyriadBloomApi;
 import com.myriadbloom.world.BossSites;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -38,6 +39,16 @@ public class FrostCompassItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
+        // 霜境罗盘只在霜境维度有效；其他维度会被伟力干扰，无法切换目标。
+        if (!MyriadBloomApi.isMyriadBloom(level)) {
+            if (level instanceof ServerLevel && player instanceof ServerPlayer serverPlayer) {
+                serverPlayer.displayClientMessage(Component.translatable(
+                        "item.myriadbloom.frost_compass.unusable"), true);
+                level.playSound(null, player.blockPosition(), SoundEvents.FIRE_EXTINGUISH,
+                        SoundSource.PLAYERS, 0.5F, 1.2F);
+            }
+            return InteractionResultHolder.fail(stack);
+        }
         if (level.isClientSide) {
             return InteractionResultHolder.success(stack);
         }
@@ -59,6 +70,19 @@ public class FrostCompassItem extends Item {
     public void inventoryTick(ItemStack stack, Level level, net.minecraft.world.entity.Entity entity, int slot,
                               boolean selected) {
         if (level.isClientSide || !(level instanceof ServerLevel server) || entity.tickCount % 20 != 0) {
+            return;
+        }
+        // 离开霜境后不再更新/保留据点坐标，HUD 只显示被干扰的乱码。
+        if (!MyriadBloomApi.isMyriadBloom(server)) {
+            var data = stack.get(DataComponents.CUSTOM_DATA);
+            if (data != null) {
+                CompoundTag tag = data.copyTag();
+                if (tag.contains("myriadbloom_compass_pos")) {
+                    tag.remove("myriadbloom_compass_pos");
+                    stack.set(DataComponents.CUSTOM_DATA,
+                            net.minecraft.world.item.component.CustomData.of(tag));
+                }
+            }
             return;
         }
         // 选中的 BOSS 已被清除时，自动落到下一个仍有据点的目标上
